@@ -1,0 +1,60 @@
+﻿@using Microsoft.AspNetCore.Identity
+
+
+@model IEnumerable<IdentityUser>
+
+<h1 class=" my-5">All Users</h1>
+
+@if (Model.Any())
+{
+    <table class="table">
+
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Id)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.UserName)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Email)
+                </th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>
+                       @* @Html.DisplayFor(modelUser => user.Id) *@
+                        @user.Id
+                    </td>
+                    <td>
+                        @*  @Html.DisplayFor(modelUser => user.UserName) *@
+                        @user.UserName
+                    </td>
+                    <td>
+                        @* @Html.DisplayFor(modelUser => user.Email) *@
+                        @user.Email
+                    </td>
+                    <td>
+
+                        <a asp-controller="./Edit" asp-route-id="@user.Id">Edit</a>
+                        <text> | </text>
+                        <a asp-controller="Administration" asp-action="UserDetails" asp-route-id="@user.Id">Details</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="card">
+        <div class="card-header">
+            No Users Added Yet
+        </div>
+    </div>
+}

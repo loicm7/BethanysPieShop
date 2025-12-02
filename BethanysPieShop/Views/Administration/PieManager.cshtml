@@ -1,0 +1,84 @@
+﻿@model IEnumerable<Pie>
+
+<h1 class=" my-5">Pie Manager</h1>
+
+<a asp-controller="Pie" asp-action="Create"
+   class="btn btn-primary mb-3" style="width:auto">
+    Add New Pie
+</a>
+
+@if (Model.Any())
+{
+    <table class="table table-hover">
+
+        <thead>
+            <tr>
+                <th>
+                    <text>Image</text>
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Name)
+                </th>
+                <th>
+                    <text>Category</text>
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Price)
+                </th>
+                <th>
+                    <text>In Stock</text>
+                </th>
+
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var pie in Model)
+            {
+                <tr>
+                    <td>
+                        @* @Html.DisplayFor(modelUser => user.Id) *@
+                        <img src="@pie.ImageThumbnailUrl" class="img-thumbnail img-fluid" width="200" height="200" alt="@pie.Name">
+                    </td>
+                    <td>
+                        @*  @Html.DisplayFor(modelUser => user.UserName) *@
+                        @pie.Name
+                    </td>
+                    <td>
+                        @* @Html.DisplayFor(modelUser => user.Email) *@
+                        @pie.Category.CategoryName
+                    </td>
+                    <td>
+                        @* @Html.DisplayFor(modelUser => user.Email) *@
+                        @pie.Price
+                    </td>
+                    <td>
+                        @* @Html.DisplayFor(modelUser => user.Email) *@
+                        @if (pie.InStock)
+                        {
+                            <text>Yes</text>
+                        }
+                        else
+                        {
+                            <text>No</text>
+                        }
+                    </td>
+                    <td>
+
+                        <a asp-controller="Pie" asp-action="Update" asp-route-pieId="@pie.PieId">Edit</a>
+                        <text> | </text>
+                        <a asp-controller="Pie" asp-action="Delete" asp-route-pieId="@pie.PieId">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="card">
+        <div class="card-header">
+            No Pies Added Yet
+        </div>
+    </div>
+}

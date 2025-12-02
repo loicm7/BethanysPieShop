@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.7.34221.43
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BethanysPieShop", "BethanysPieShop\BethanysPieShop.csproj", "{4A2EC3FB-6C0A-4D29-9FA0-F7C45E7DD38A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BethanysPieShopTests", "BethanysPieShopTests\BethanysPieShopTests.csproj", "{81C2D9EA-E973-4C0F-ACC4-CAA9D3752F0B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4A2EC3FB-6C0A-4D29-9FA0-F7C45E7DD38A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4A2EC3FB-6C0A-4D29-9FA0-F7C45E7DD38A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4A2EC3FB-6C0A-4D29-9FA0-F7C45E7DD38A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4A2EC3FB-6C0A-4D29-9FA0-F7C45E7DD38A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{81C2D9EA-E973-4C0F-ACC4-CAA9D3752F0B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{81C2D9EA-E973-4C0F-ACC4-CAA9D3752F0B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{81C2D9EA-E973-4C0F-ACC4-CAA9D3752F0B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{81C2D9EA-E973-4C0F-ACC4-CAA9D3752F0B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {EDB1DA40-03F2-449D-B7C0-ADF66F505E85}
+	EndGlobalSection
+EndGlobal

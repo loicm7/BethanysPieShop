@@ -1,0 +1,93 @@
+﻿@System.Globalization.CultureInfo.CurrentUICulture
+
+@model PieCreateViewModel
+
+<form asp-action="Create" method="post" role="form">
+
+    <h3 class="my-5">
+        Add a new pie
+    </h3>
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="col-6">
+        <div class="row g-2">
+
+            <div class="col-12">
+                <label asp-for="Pie.Name" class="form-label"></label>
+                <input asp-for="Pie.Name" class="form-control" />
+                <span asp-validation-for="Pie.Name" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="@Model.Pie.ShortDescription" class="form-label"></label>
+                <textarea rows="2" cols="50" asp-for="@Model.Pie.ShortDescription" class="form-control"></textarea>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="@Model.Pie.LongDescription" class="form-label"></label>
+                <textarea rows="4" cols="50" asp-for="@Model.Pie.LongDescription" class="form-control"></textarea>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="@Model.Pie.AllergyInformation" class="form-label"></label>
+                <textarea rows="2" cols="50" asp-for="@Model.Pie.AllergyInformation" class="form-control"></textarea>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="@Model.Pie.Price" class="form-label"></label>
+                <input asp-for="@Model.Pie.Price" class="form-control" />
+                <span asp-validation-for="@Model.Pie.Price" class="text-danger"></span>
+            </div>
+
+            @* trouver un moyen de creer pour uploader les images URL et thumbnail au lieu d'avoir un texte*@
+            <div class="col-12">
+                <label asp-for="@Model.Pie.ImageUrl" class="form-label"></label>
+                <input asp-for="@Model.Pie.ImageUrl" class="form-control" />
+            </div>
+            @* trouver un moyen de creer pour uploader les images thumbnail URL au lieu d'avoir un texte *@
+            <div class="col-12">
+                <label asp-for="@Model.Pie.ImageThumbnailUrl" class="form-label"></label>
+                <input asp-for="@Model.Pie.ImageThumbnailUrl" class="form-control" />
+            </div>
+
+            <div class="col-12">
+                <label asp-for="@Model.Pie.IsPieOfTheWeek" class="form-label"></label>
+                <label> @Html.RadioButtonFor(m => m.Pie.IsPieOfTheWeek, true) Yes</label>
+                <label> @Html.RadioButtonFor(m => m.Pie.IsPieOfTheWeek, false) No</label>
+
+                <span asp-validation-for="@Model.Pie.IsPieOfTheWeek" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="@Model.Pie.InStock" class="form-label"></label>
+                <label> @Html.RadioButtonFor(m => m.Pie.InStock, true) Yes</label>
+                <label> @Html.RadioButtonFor(m => m.Pie.InStock, false) No</label>
+
+                <span asp-validation-for="@Model.Pie.InStock" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="Pie.CategoryId" class="form-label"></label>
+                <select asp-for="Pie.CategoryId" asp-items=@Model.Categories class="form-select">
+                    <option value="">-- Choose a Category --</option>
+               </select>
+
+                <span asp-validation-for="Pie.CategoryId" class="text-danger"></span>
+            </div>
+
+            <div class="mt-2">
+                <div class="col-md-offset-2 col-md-5">
+                    <input type="submit" class="btn btn-secondary" value="Add Pie" />
+                </div>
+            </div>
+
+            <br/>
+            <br />
+            <br />
+
+        </div>
+    </div>
+
+</form>
+
